@@ -1,18 +1,26 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Button, StyleSheet, FlatList } from "react-native";
 import { collection, getDocs } from "firebase/firestore";
-import { db } from "../firebaseConfig.js";
+import { db, auth } from "../firebaseConfig.js";
+import { onAuthStateChanged } from "firebase/auth";
+
 export default function Page2Screen({ route, navigation }) {
-    const email = route?.params?.email ?? "";
-    const [desserts, setDesserts] = useState([]);
+    const[desserts, setDesserts] = useState([]);
+    const fetchDesserts = async () => {
+        const dessertsCol = collection(db, "desserts");
+        const dessertSnapshot = await getDocs(dessertsCol);
+        const dessertList = dessertSnapshot.docs.map((doc) => doc.data());
+        setDesserts(dessertList);
+    };
     useEffect(() => {
-        const fetchDesserts = async () => {
-            const dessertsCol = collection(db, "desserts");
-            const dessertSnapshot = await getDocs(dessertsCol);
-            const dessertList = dessertSnapshot.docs.map((doc) => doc.data());
-            setDesserts(dessertList);
-        };
-        fetchDesserts();
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                navigation.navigate("page1");
+            } else {
+                fetchDesserts();
+            }
+        });
+        return unsubscribe;
     }, []);
     return (
         <View style={styles.viewStyle}>
