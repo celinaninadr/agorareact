@@ -25,7 +25,6 @@ export default function Page2Screen({ route, navigation }) {
     return (
         <View style={styles.viewStyle}>
             <Text>Page 2</Text>
-            <Text>Bienvenue {email}</Text>
             <Text style={styles.title}>Liste des desserts</Text>
             <FlatList
                 data={desserts}
