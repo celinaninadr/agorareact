@@ -1,20 +1,21 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+import React from 'react';
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { NavigationContainer } from "@react-navigation/native";
+import page2Component from "./screens/page2";
+import page1Component from "./screens/page1";
+const Stack = createNativeStackNavigator();
+function MainStack() {
+    return (
+        <Stack.Navigator id="main-stack" screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="page1" component={page1Component} />
+            <Stack.Screen name="page2" component={page2Component} />
+        </Stack.Navigator>
+    );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+    return (
+        <NavigationContainer>
+            <MainStack />
+        </NavigationContainer>
+    );
+}
