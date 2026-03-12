@@ -22,7 +22,7 @@ export default function Page2Screen({ route, navigation }) {
                 renderItem={({ item }) => (
                     <TouchableOpacity style={styles.card} onPress={() => navigation.navigate("pageDetailPegi", { pegi: item })}>
                         <Text style={styles.cardTitle}>
-                            ID {item.idPegi || item.idGenre} - {item.libPegi || item.libGenre}
+                            ID {item.libPegi} - {item.ageLimite} ans
                         </Text>
                     </TouchableOpacity>
                 )}

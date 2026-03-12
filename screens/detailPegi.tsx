@@ -11,8 +11,8 @@ export default function DetailPegi({ route, navigation }) {
                 onPress={() => navigation.navigate("pageGererLesPegis")}
             />
             <View style={styles.card}>
-                <Text style={styles.title}>{pegi?.libPegi || pegi?.libGenre || "N/A"}</Text>
-                <Text style={styles.text}>Age limite : {pegi?.idPegi || pegi?.ageLimite || "N/A"}</Text>
+                <Text style={styles.title}> ID : {pegi?.libPegi || "N/A"}</Text>
+                <Text style={styles.text}>Age limite : {pegi?.ageLimite || "N/A"}</Text>
             </View>
         </View>
     );
