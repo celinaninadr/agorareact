@@ -7,6 +7,9 @@ import GererLesGenres from "./screens/gererLesGenres";
 import DetailGenre from "./screens/detailGenre";
 import GererLesPegis from "./screens/gererLesPegis";
 import DetailPegi from "./screens/detailPegi";
+import GererLesMarques from "./screens/gererLesMarques";
+import DetailMarque from "./screens/detailMarques";
+
 const Stack = createNativeStackNavigator();
 function MainStack() {
   return (
@@ -19,6 +22,11 @@ function MainStack() {
       {/* Pegi */}
       <Stack.Screen name="pageGererLesPegis" component={GererLesPegis} />
       <Stack.Screen name="pageDetailPegi" component={DetailPegi} />
+      {/* Marque */}
+      <Stack.Screen name="pageGererLesMarques" component={GererLesMarques} />
+      <Stack.Screen name="pageDetailMarque" component={DetailMarque} />
+      
+      
     </Stack.Navigator>
   );
 }
