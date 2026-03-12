@@ -6,6 +6,7 @@ export default function Menu({ navigation }) {
             <Text>Menu</Text>
 
             <Button color="gray" title="Gérer les genres" onPress={() => navigation.navigate("pageGererLesGenres")} />
+            <Button color="gray" title="Gérer les plateformes" onPress={() => navigation.navigate("pageGererLesPlateformes")}/>
             <Button color="gray" title="Quitter" onPress={() => navigation.navigate("pageConnexion")} />
         </View>
     );
