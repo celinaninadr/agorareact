@@ -5,6 +5,13 @@ import Connexion from "./screens/connexion";
 import Menu from "./screens/menu";
 import GererLesPlateformes from "./screens/gererLesPlateformes"; 
 import DetailPlateforme from "./screens/detailPlateforme";
+import GererLesGenres from "./screens/gererLesGenres";
+import DetailGenre from "./screens/detailGenre";
+import GererLesPegis from "./screens/gererLesPegis";
+import DetailPegi from "./screens/detailPegi";
+import GererLesMarques from "./screens/gererLesMarques";
+import DetailMarque from "./screens/detailMarques";
+
 const Stack = createNativeStackNavigator();
 function MainStack() {
   return (
@@ -13,6 +20,17 @@ function MainStack() {
       <Stack.Screen name="pageMenu" component={Menu} />
       <Stack.Screen name="pageGererLesPlateformes" component={GererLesPlateformes} />
       <Stack.Screen name="pageDetailPlateforme" component={DetailPlateforme} />
+      {/* Genre */}
+      <Stack.Screen name="pageGererLesGenres" component={GererLesGenres} />
+      <Stack.Screen name="pageDetailGenre" component={DetailGenre} />
+      {/* Pegi */}
+      <Stack.Screen name="pageGererLesPegis" component={GererLesPegis} />
+      <Stack.Screen name="pageDetailPegi" component={DetailPegi} />
+      {/* Marque */}
+      <Stack.Screen name="pageGererLesMarques" component={GererLesMarques} />
+      <Stack.Screen name="pageDetailMarque" component={DetailMarque} />
+      
+      
     </Stack.Navigator>
   );
 }

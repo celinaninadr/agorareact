@@ -7,7 +7,11 @@ export default function Menu({ navigation }) {
 
             <Button color="gray" title="Gérer les genres" onPress={() => navigation.navigate("pageGererLesGenres")} />
             <Button color="gray" title="Gérer les plateformes" onPress={() => navigation.navigate("pageGererLesPlateformes")}/>
+            <Button color="gray" title="Gérer les pegis" onPress={() => navigation.navigate("pageGererLesPegis")} />
+            <Button color="gray" title="Gérer les marques" onPress={() => navigation.navigate("pageGererLesMarques")} />
             <Button color="gray" title="Quitter" onPress={() => navigation.navigate("pageConnexion")} />
+
+
         </View>
     );
 }
