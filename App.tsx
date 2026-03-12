@@ -1,9 +1,9 @@
-import React from 'react';
+import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { NavigationContainer } from "@react-navigation/native";
 import Connexion from "./screens/connexion";
 import Menu from "./screens/menu";
-import GererLesPlateformes from "./screens/gererLesPlateformes"; 
+import GererLesPlateformes from "./screens/gererLesPlateformes";
 import DetailPlateforme from "./screens/detailPlateforme";
 import GererLesGenres from "./screens/gererLesGenres";
 import DetailGenre from "./screens/detailGenre";
@@ -15,10 +15,17 @@ import DetailMarque from "./screens/detailMarques";
 const Stack = createNativeStackNavigator();
 function MainStack() {
   return (
-    <Stack.Navigator id="main-stack" initialRouteName="pageConnexion" screenOptions={{ headerShown: false }}>
+    <Stack.Navigator
+      id="main-stack"
+      initialRouteName="pageConnexion"
+      screenOptions={{ headerShown: false }}
+    >
       <Stack.Screen name="pageConnexion" component={Connexion} />
       <Stack.Screen name="pageMenu" component={Menu} />
-      <Stack.Screen name="pageGererLesPlateformes" component={GererLesPlateformes} />
+      <Stack.Screen
+        name="pageGererLesPlateformes"
+        component={GererLesPlateformes}
+      />
       <Stack.Screen name="pageDetailPlateforme" component={DetailPlateforme} />
       {/* Genre */}
       <Stack.Screen name="pageGererLesGenres" component={GererLesGenres} />
@@ -28,9 +35,7 @@ function MainStack() {
       <Stack.Screen name="pageDetailPegi" component={DetailPegi} />
       {/* Marque */}
       <Stack.Screen name="pageGererLesMarques" component={GererLesMarques} />
-      <Stack.Screen name="pageDetailMarque" component={DetailMarque} />
-      
-      
+      <Stack.Screen name="pageDetailMarques" component={DetailMarque} />
     </Stack.Navigator>
   );
 }
