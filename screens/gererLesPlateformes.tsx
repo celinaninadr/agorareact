@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useState } from "react";
 import {
   TouchableOpacity,
   View,
@@ -6,22 +6,23 @@ import {
   Button,
   StyleSheet,
   FlatList,
-} from "react-native"
-import { collection, getDocs } from "firebase/firestore"
-import { db } from "../firebaseConfig"
+} from "react-native";
+import { collection, getDocs } from "firebase/firestore";
+import { db, auth } from "../firebaseConfig";
+import { signOut } from "firebase/auth";
 
 export default function GererLesPlateformes({ route, navigation }) {
-  const [plateformes, setPlateformes] = useState([])
+  const [plateformes, setPlateformes] = useState([]);
 
   useEffect(() => {
     const fetchPlateformes = async () => {
-      const plateformeCol = collection(db, "plateformes")
-      const plateformeSnapshot = await getDocs(plateformeCol)
-      const plateformeList = plateformeSnapshot.docs.map((doc) => doc.data())
-      setPlateformes(plateformeList)
-    }
-    fetchPlateformes()
-  }, [])
+      const plateformeCol = collection(db, "plateformes");
+      const plateformeSnapshot = await getDocs(plateformeCol);
+      const plateformeList = plateformeSnapshot.docs.map((doc) => doc.data());
+      setPlateformes(plateformeList);
+    };
+    fetchPlateformes();
+  }, []);
   return (
     <View style={styles.viewStyle}>
       <Text>Gérer les Plateformes</Text>
@@ -46,8 +47,16 @@ export default function GererLesPlateformes({ route, navigation }) {
         title="Retour au menu"
         onPress={() => navigation.navigate("pageMenu")}
       />
+      <Button
+        color="red"
+        title="Quitter"
+        onPress={async () => {
+          await signOut(auth);
+          navigation.replace("pageConnexion");
+        }}
+      />
     </View>
-  )
+  );
 }
 const styles = StyleSheet.create({
   viewStyle: {
@@ -77,4 +86,4 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
   },
-})
+});

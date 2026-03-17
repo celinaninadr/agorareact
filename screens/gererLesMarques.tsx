@@ -8,7 +8,8 @@ import {
   FlatList,
 } from "react-native";
 import { collection, getDocs } from "firebase/firestore";
-import { db } from "../firebaseConfig";
+import { db, auth } from "../firebaseConfig";
+import { signOut } from "firebase/auth";
 export default function Page2Screen({ route, navigation }) {
   const [marques, setMarques] = useState([]);
   useEffect(() => {
@@ -43,6 +44,14 @@ export default function Page2Screen({ route, navigation }) {
         color="gray"
         title="Retour au menu"
         onPress={() => navigation.navigate("pageMenu")}
+      />
+      <Button
+        color="red"
+        title="Quitter"
+        onPress={async () => {
+          await signOut(auth);
+          navigation.replace("pageConnexion");
+        }}
       />
     </View>
   );

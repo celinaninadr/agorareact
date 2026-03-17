@@ -1,5 +1,7 @@
 import React from "react";
 import { View, Text, Button, StyleSheet } from "react-native";
+import { auth } from "../firebaseConfig";
+import { onAuthStateChanged } from "firebase/auth";
 
 export default function DetailMarques({ route, navigation }) {
   const { marque } = route.params || {};
@@ -26,6 +28,7 @@ export default function DetailMarques({ route, navigation }) {
         color="gray"
         title="Retour à la liste des marques"
         onPress={() => navigation.navigate("pageGererLesMarques")}
+        
       />
     </View>
   );
