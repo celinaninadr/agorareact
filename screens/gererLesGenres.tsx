@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useState } from "react";
 import {
   TouchableOpacity,
   View,
@@ -6,20 +6,21 @@ import {
   Button,
   StyleSheet,
   FlatList,
-} from "react-native"
-import { collection, getDocs } from "firebase/firestore"
-import { db } from "../firebaseConfig"
+} from "react-native";
+import { collection, getDocs } from "firebase/firestore";
+import { db, auth } from "../firebaseConfig";
+import { signOut } from "firebase/auth";
 export default function Page2Screen({ route, navigation }) {
-  const [genres, setGenres] = useState([])
+  const [genres, setGenres] = useState([]);
   useEffect(() => {
     const fetchGenres = async () => {
-      const genresCol = collection(db, "genres")
-      const genreSnapshot = await getDocs(genresCol)
-      const genreList = genreSnapshot.docs.map((doc) => doc.data())
-      setGenres(genreList)
-    }
-    fetchGenres()
-  }, [])
+      const genresCol = collection(db, "genres");
+      const genreSnapshot = await getDocs(genresCol);
+      const genreList = genreSnapshot.docs.map((doc) => doc.data());
+      setGenres(genreList);
+    };
+    fetchGenres();
+  }, []);
   return (
     <View style={styles.viewStyle}>
       <Text>Gérer les Genres</Text>
@@ -44,8 +45,16 @@ export default function Page2Screen({ route, navigation }) {
         title="Retour au menu"
         onPress={() => navigation.navigate("pageMenu")}
       />
+      <Button
+        color="red"
+        title="Quitter"
+        onPress={async () => {
+          await signOut(auth);
+          navigation.replace("pageConnexion");
+        }}
+      />
     </View>
-  )
+  );
 }
 const styles = StyleSheet.create({
   viewStyle: {
@@ -75,4 +84,4 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
   },
-})
+});
