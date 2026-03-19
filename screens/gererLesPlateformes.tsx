@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react"
 import {
   TouchableOpacity,
   View,
@@ -6,26 +6,46 @@ import {
   Button,
   StyleSheet,
   FlatList,
-} from "react-native";
-import { collection, getDocs } from "firebase/firestore";
-import { db, auth } from "../firebaseConfig";
-import { signOut } from "firebase/auth";
-
-export default function GererLesPlateformes({ route, navigation }) {
-  const [plateformes, setPlateformes] = useState([]);
-
+} from "react-native"
+import { collection, getDocs } from "firebase/firestore"
+import { db, auth } from "../firebaseConfig"
+import { signOut } from "firebase/auth"
+import { useFocusEffect } from "@react-navigation/native"
+export default function Page2Screen({ route, navigation }) {
+  const [plateformes, setplateformes] = useState([])
   useEffect(() => {
-    const fetchPlateformes = async () => {
-      const plateformeCol = collection(db, "plateformes");
-      const plateformeSnapshot = await getDocs(plateformeCol);
-      const plateformeList = plateformeSnapshot.docs.map((doc) => doc.data());
-      setPlateformes(plateformeList);
-    };
-    fetchPlateformes();
-  }, []);
+    const fetchplateformes = async () => {
+      const plateformesCol = collection(db, "plateformes")
+      const plateformeSnapshot = await getDocs(plateformesCol)
+      const plateformeList = plateformeSnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }))
+      setplateformes(plateformeList)
+    }
+    fetchplateformes()
+  }, [])
+  const loadplateformes = async () => {
+    const querySnapshot = await getDocs(collection(db, "plateformes"))
+    const data = querySnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }))
+    setplateformes(data)
+  }
+  useFocusEffect(
+    useCallback(() => {
+      loadplateformes()
+    }, []),
+  )
   return (
     <View style={styles.viewStyle}>
-      <Text>Gérer les Plateformes</Text>
+      <Text>Gérer les plateformes</Text>
+      <Button
+        color="gray"
+        title="Créer une plateforme"
+        onPress={() => navigation.navigate("pageEditPlateforme")}
+      />
       <FlatList
         data={plateformes}
         keyExtractor={(item, index) => index.toString()}
@@ -37,8 +57,14 @@ export default function GererLesPlateformes({ route, navigation }) {
             }
           >
             <Text style={styles.cardText}>
-              ID {item.idPlateforme} - {item.libPlateforme}
+              ID {item.idplateforme} - {item.libplateforme}
             </Text>
+            <Button
+              title="Modifier"
+              onPress={() =>
+                navigation.navigate("pageEditPlateforme", { plateforme: item })
+              }
+            />
           </TouchableOpacity>
         )}
       />
@@ -51,12 +77,12 @@ export default function GererLesPlateformes({ route, navigation }) {
         color="red"
         title="Quitter"
         onPress={async () => {
-          await signOut(auth);
-          navigation.replace("pageConnexion");
+          await signOut(auth)
+          navigation.replace("pageConnexion")
         }}
       />
     </View>
-  );
+  )
 }
 const styles = StyleSheet.create({
   viewStyle: {
@@ -86,4 +112,4 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
   },
-});
+})
