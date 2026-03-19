@@ -49,27 +49,22 @@ export default function DetailGenre({ route, navigation }) {
       console.log("Erreur :", error)
     }
   }
-  const handleUpdate = async () => {
+  async function handleUpdate() {
     try {
       if (!libGenre.trim()) {
         return
       }
-      const genreRef = query(
-        collection(db, "genres"),
-        orderBy("idGenre", "desc"),
-        limit(1),
-      )
-      const snapshot = await getDocs(q)
-      let newId = 1 // valeur par défaut si aucun document
-      if (!snapshot.empty) {
-        const highestGenre = snapshot.docs[0].data()
-        newId = highestGenre.idGenre + 1
-      }
-      console.log("Nouveau id :", newId)
-      await addDoc(collection(db, "genres"), {
-        idGenre: newId,
+      await updateDoc(doc(db, "genres", genre.id), {
         libGenre: libGenre,
       })
+      navigation.goBack()
+    } catch (error) {
+      console.log("Erreur :", error)
+    }
+  }
+  const handleDelete = async () => {
+    try {
+      await deleteDoc(doc(db, "genres", genre.id))
       navigation.goBack()
     } catch (error) {
       console.log("Erreur :", error)
@@ -81,17 +76,35 @@ export default function DetailGenre({ route, navigation }) {
         {genre ? "Modifier du genre" : "Créer un genre"}
       </Text>
       {!genre && (
-        <TextInput
-          style={styles.input}
-          value={libGenre}
-          onChangeText={setLibGenre}
-          placeholder="Libellé du genre"
-        />
+        <>
+          <TextInput
+            style={styles.input}
+            value={libGenre}
+            onChangeText={setLibGenre}
+            placeholder="Libellé du genre"
+          />
+          <Button
+            color="gray"
+            title="Retour à la liste des genres"
+            onPress={() => navigation.navigate("pageGererLesGenres")}
+          />
+        </>
       )}
       {genre ? (
         <>
+          <TextInput
+            style={styles.input}
+            value={libGenre}
+            onChangeText={setLibGenre}
+            placeholder="Libellé du genre"
+          />
           <Button title="Modifier" onPress={handleUpdate} />
           <Button title="Supprimer" color="red" onPress={handleDelete} />
+          <Button
+            color="gray"
+            title="Retour à la liste des genres"
+            onPress={() => navigation.navigate("pageGererLesGenres")}
+          />
         </>
       ) : (
         <Button title="Créer" onPress={handleCreate} />
