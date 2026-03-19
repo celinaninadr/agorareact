@@ -1,27 +1,27 @@
-import React, { useEffect } from "react";
-import { auth } from "../firebaseConfig";
-import { signOut } from "firebase/auth";
-import { onAuthStateChanged } from "firebase/auth";
-import { View, Text, Button, StyleSheet } from "react-native";
+import React, { useEffect } from "react"
+import { auth } from "../firebaseConfig"
+import { signOut } from "firebase/auth"
+import { onAuthStateChanged } from "firebase/auth"
+import { View, Text, Button, StyleSheet } from "react-native"
 export default function Menu({ navigation, route }) {
   // const { email } = route.params;
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (!user) {
-        navigation.replace("pageConnexion");
+        navigation.replace("pageConnexion")
       }
-    });
+    })
 
-    return unsubscribe;
-  }, []);
+    return unsubscribe
+  }, [])
   const handleLogout = async () => {
     try {
-      await signOut(auth);
-      navigation.replace("pageConnexion");
+      await signOut(auth)
+      navigation.replace("pageConnexion")
     } catch (error) {
-      console.log("Erreur déconnexion :", error);
+      console.log("Erreur déconnexion :", error)
     }
-  };
+  }
   return (
     <View style={styles.viewStyle}>
       <Text>Menu</Text>
@@ -46,9 +46,14 @@ export default function Menu({ navigation, route }) {
         title="Gérer les marques"
         onPress={() => navigation.navigate("pageGererLesMarques")}
       />
+      <Button
+        color="gray"
+        title="Gérer les jeux"
+        onPress={() => navigation.navigate("pageGererLesJeux")}
+      />
       <Button color="#b00020" title="Quitter" onPress={handleLogout} />
     </View>
-  );
+  )
 }
 const styles = StyleSheet.create({
   viewStyle: {
@@ -59,4 +64,4 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-});
+})
