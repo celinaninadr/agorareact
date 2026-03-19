@@ -13,6 +13,7 @@ import GererLesMarques from "./screens/gererLesMarques"
 import DetailMarque from "./screens/detailMarques"
 import GererLesJeux from "./screens/gererLesJeux"
 import DetailJeu from "./screens/detailJeu"
+import EditGenre from "./screens/editGenre"
 
 const Stack = createNativeStackNavigator()
 function MainStack() {
@@ -32,6 +33,7 @@ function MainStack() {
       {/* Genre */}
       <Stack.Screen name="pageGererLesGenres" component={GererLesGenres} />
       <Stack.Screen name="pageDetailGenre" component={DetailGenre} />
+      <Stack.Screen name="pageEditGenre" component={EditGenre} />
       {/* Pegi */}
       <Stack.Screen name="pageGererLesPegis" component={GererLesPegis} />
       <Stack.Screen name="pageDetailPegi" component={DetailPegi} />
