@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react"
 import {
   TouchableOpacity,
   View,
@@ -6,24 +6,46 @@ import {
   Button,
   StyleSheet,
   FlatList,
-} from "react-native";
-import { collection, getDocs } from "firebase/firestore";
-import { db, auth } from "../firebaseConfig";
-import { signOut } from "firebase/auth";
+} from "react-native"
+import { collection, getDocs } from "firebase/firestore"
+import { db, auth } from "../firebaseConfig"
+import { signOut } from "firebase/auth"
+import { useFocusEffect } from "@react-navigation/native"
 export default function Page2Screen({ route, navigation }) {
-  const [genres, setGenres] = useState([]);
+  const [genres, setGenres] = useState([])
   useEffect(() => {
     const fetchGenres = async () => {
-      const genresCol = collection(db, "genres");
-      const genreSnapshot = await getDocs(genresCol);
-      const genreList = genreSnapshot.docs.map((doc) => doc.data());
-      setGenres(genreList);
-    };
-    fetchGenres();
-  }, []);
+      const genresCol = collection(db, "genres")
+      const genreSnapshot = await getDocs(genresCol)
+      const genreList = genreSnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }))
+      setGenres(genreList)
+    }
+    fetchGenres()
+  }, [])
+  const loadGenres = async () => {
+    const querySnapshot = await getDocs(collection(db, "genres"))
+    const data = querySnapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }))
+    setGenres(data)
+  }
+  useFocusEffect(
+    useCallback(() => {
+      loadGenres()
+    }, []),
+  )
   return (
     <View style={styles.viewStyle}>
       <Text>Gérer les Genres</Text>
+      <Button
+        color="gray"
+        title="Créer un genre"
+        onPress={() => navigation.navigate("pageEditGenre")}
+      />
       <FlatList
         data={genres}
         keyExtractor={(item, index) => index.toString()}
@@ -34,9 +56,15 @@ export default function Page2Screen({ route, navigation }) {
               navigation.navigate("pageDetailGenre", { genre: item })
             }
           >
-            <Text style={styles.cardTitle}>
+            <Text style={styles.cardText}>
               ID {item.idGenre} - {item.libGenre}
             </Text>
+            <Button
+              title="Modifier"
+              onPress={() =>
+                navigation.navigate("pageEditGenre", { genre: item })
+              }
+            />
           </TouchableOpacity>
         )}
       />
@@ -49,12 +77,12 @@ export default function Page2Screen({ route, navigation }) {
         color="red"
         title="Quitter"
         onPress={async () => {
-          await signOut(auth);
-          navigation.replace("pageConnexion");
+          await signOut(auth)
+          navigation.replace("pageConnexion")
         }}
       />
     </View>
-  );
+  )
 }
 const styles = StyleSheet.create({
   viewStyle: {
@@ -84,4 +112,4 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
   },
-});
+})
