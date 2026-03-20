@@ -14,7 +14,7 @@ export default function Detailplateforme({ route, navigation }) {
         style={styles.card}
         onPress={() => navigation.navigate("page3", { plateforme: item })}
       >
-        <Text style={styles.title}>{plateforme.libplateforme}</Text>
+        <Text style={styles.title}>{plateforme.libPlateforme}</Text>
         <Text style={styles.text}>ID : {plateforme.idplateforme}</Text>
       </TouchableOpacity>
     </View>

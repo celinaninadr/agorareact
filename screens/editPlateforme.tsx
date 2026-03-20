@@ -22,46 +22,43 @@ import {
 } from "firebase/firestore"
 export default function Detailplateforme({ route, navigation }) {
   const plateforme = route?.params?.plateforme ?? null
-  const [libplateforme, setLibplateforme] = useState("")
+  const [libPlateforme, setLibPlateforme] = useState("")
   const handleCreate = async () => {
     try {
-      if (!libplateforme.trim()) {
+      if (!libPlateforme.trim()) {
         return
       }
       const q = query(
         collection(db, "plateformes"),
-        orderBy("idplateforme", "desc"),
+        orderBy("idPlateforme", "desc"),
         limit(1),
       )
       const snapshot = await getDocs(q)
       let newId = 1 // valeur par défaut si aucun document
       if (!snapshot.empty) {
         const highestplateforme = snapshot.docs[0].data()
-        newId = highestplateforme.idplateforme + 1
+        newId = highestplateforme.idPlateforme + 1
       }
       console.log("Nouveau id :", newId)
       await addDoc(collection(db, "plateformes"), {
-        idplateforme: newId,
-        libplateforme: libplateforme,
+        idPlateforme: newId,
+        libPlateforme: libPlateforme,
       })
       navigation.goBack()
     } catch (error) {
       console.log("Erreur :", error)
     }
   }
-  async function handleUpdate() {
-    try {
-      if (!libplateforme.trim()) {
-        return
-      }
-      await updateDoc(doc(db, "plateformes", plateforme.id), {
-        libplateforme: libplateforme,
-      })
-      navigation.goBack()
-    } catch (error) {
-      console.log("Erreur :", error)
-    }
+
+  const handleUpdate = async () => {
+    if (!libPlateforme.trim()) return
+    const plateformeRef = doc(db, "plateformes", plateforme.id)
+    await updateDoc(plateformeRef, {
+      libPlateforme: libPlateforme,
+    })
+    navigation.goBack()
   }
+
   const handleDelete = async () => {
     try {
       await deleteDoc(doc(db, "plateformes", plateforme.id))
@@ -79,8 +76,8 @@ export default function Detailplateforme({ route, navigation }) {
         <>
           <TextInput
             style={styles.input}
-            value={libplateforme}
-            onChangeText={setLibplateforme}
+            value={libPlateforme}
+            onChangeText={setLibPlateforme}
             placeholder="Libellé de la plateforme"
           />
           <Button
@@ -94,8 +91,8 @@ export default function Detailplateforme({ route, navigation }) {
         <>
           <TextInput
             style={styles.input}
-            value={libplateforme}
-            onChangeText={setLibplateforme}
+            value={libPlateforme}
+            onChangeText={setLibPlateforme}
             placeholder="Libellé de la plateforme"
           />
           <Button title="Modifier" onPress={handleUpdate} />

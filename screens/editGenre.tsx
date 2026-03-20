@@ -49,19 +49,16 @@ export default function DetailGenre({ route, navigation }) {
       console.log("Erreur :", error)
     }
   }
-  async function handleUpdate() {
-    try {
-      if (!libGenre.trim()) {
-        return
-      }
-      await updateDoc(doc(db, "genres", genre.id), {
-        libGenre: libGenre,
-      })
-      navigation.goBack()
-    } catch (error) {
-      console.log("Erreur :", error)
-    }
+
+  const handleUpdate = async () => {
+    if (!libGenre.trim()) return
+    const genreRef = doc(db, "genres", genre.id)
+    await updateDoc(genreRef, {
+      libGenre: libGenre,
+    })
+    navigation.goBack()
   }
+
   const handleDelete = async () => {
     try {
       await deleteDoc(doc(db, "genres", genre.id))

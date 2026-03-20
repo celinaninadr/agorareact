@@ -7,23 +7,37 @@ import {
   StyleSheet,
   FlatList,
 } from "react-native"
-import { collection, getDocs } from "firebase/firestore"
+import { doc, getDoc, collection, getDocs } from "firebase/firestore"
 import { db, auth } from "../firebaseConfig"
-import { signOut } from "firebase/auth"
+import { signOut, onAuthStateChanged } from "firebase/auth"
 import { useFocusEffect } from "@react-navigation/native"
 export default function Page2Screen({ route, navigation }) {
-  const [plateformes, setplateformes] = useState([])
+  const [plateformes, setPlateformes] = useState([])
   useEffect(() => {
-    const fetchplateformes = async () => {
-      const plateformesCol = collection(db, "plateformes")
-      const plateformeSnapshot = await getDocs(plateformesCol)
-      const plateformeList = plateformeSnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }))
-      setplateformes(plateformeList)
-    }
-    fetchplateformes()
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        navigation.replace("pageConnexion")
+        return
+      }
+      try {
+        const userDoc = await getDoc(doc(db, "utilisateurs", user.uid))
+        if (userDoc.exists()) {
+          setRole(userDoc.data().role)
+        } else {
+          setRole("inconnu")
+        }
+        const plateformesCol = collection(db, "plateformes")
+        const plateformesSnapshot = await getDocs(plateformesCol)
+        const plateformeList = plateformesSnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }))
+        setPlateformes(plateformeList)
+      } catch (error) {
+        console.log("Erreur :", error)
+      }
+    })
+    return unsubscribe
   }, [])
   const loadplateformes = async () => {
     const querySnapshot = await getDocs(collection(db, "plateformes"))
@@ -31,21 +45,26 @@ export default function Page2Screen({ route, navigation }) {
       id: doc.id,
       ...doc.data(),
     }))
-    setplateformes(data)
+    setPlateformes(data)
   }
   useFocusEffect(
     useCallback(() => {
       loadplateformes()
     }, []),
   )
+
+  const [role, setRole] = useState(null)
+
   return (
     <View style={styles.viewStyle}>
-      <Text>Gérer les plateformes</Text>
-      <Button
-        color="gray"
-        title="Créer une plateforme"
-        onPress={() => navigation.navigate("pageEditPlateforme")}
-      />
+      <Text>Gérer les Plateformes {role === "admin" && " (admin)"}</Text>
+      {role === "admin" && (
+        <Button
+          color="gray"
+          title="Créer une plateforme"
+          onPress={() => navigation.navigate("pageEditPlateforme")}
+        />
+      )}
       <FlatList
         data={plateformes}
         keyExtractor={(item, index) => index.toString()}
@@ -57,14 +76,18 @@ export default function Page2Screen({ route, navigation }) {
             }
           >
             <Text style={styles.cardText}>
-              ID {item.idplateforme} - {item.libplateforme}
+              ID {item.idPlateforme} - {item.libPlateforme}
             </Text>
-            <Button
-              title="Modifier"
-              onPress={() =>
-                navigation.navigate("pageEditPlateforme", { plateforme: item })
-              }
-            />
+            {role === "admin" && (
+              <Button
+                title="Modifier"
+                onPress={() =>
+                  navigation.navigate("pageEditPlateforme", {
+                    plateforme: item,
+                  })
+                }
+              />
+            )}
           </TouchableOpacity>
         )}
       />
