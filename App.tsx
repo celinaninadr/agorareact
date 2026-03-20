@@ -1,18 +1,23 @@
-import React from "react";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { NavigationContainer } from "@react-navigation/native";
-import Connexion from "./screens/connexion";
-import Menu from "./screens/menu";
-import GererLesPlateformes from "./screens/gererLesPlateformes";
-import DetailPlateforme from "./screens/detailPlateforme";
-import GererLesGenres from "./screens/gererLesGenres";
-import DetailGenre from "./screens/detailGenre";
-import GererLesPegis from "./screens/gererLesPegis";
-import DetailPegi from "./screens/detailPegi";
-import GererLesMarques from "./screens/gererLesMarques";
-import DetailMarque from "./screens/detailMarques";
+import React from "react"
+import { createNativeStackNavigator } from "@react-navigation/native-stack"
+import { NavigationContainer } from "@react-navigation/native"
+import Connexion from "./screens/connexion"
+import Menu from "./screens/menu"
+import GererLesPlateformes from "./screens/gererLesPlateformes"
+import DetailPlateforme from "./screens/detailPlateforme"
+import GererLesGenres from "./screens/gererLesGenres"
+import DetailGenre from "./screens/detailGenre"
+import GererLesPegis from "./screens/gererLesPegis"
+import DetailPegi from "./screens/detailPegi"
+import GererLesMarques from "./screens/gererLesMarques"
+import DetailMarque from "./screens/detailMarques"
+import GererLesJeux from "./screens/gererLesJeux"
+import DetailJeu from "./screens/detailJeu"
+import EditGenre from "./screens/editGenre"
+import EditMarque from "./screens/editMarque"
+import EditPegi from "./screens/editPegi"
 
-const Stack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator()
 function MainStack() {
   return (
     <Stack.Navigator
@@ -30,19 +35,26 @@ function MainStack() {
       {/* Genre */}
       <Stack.Screen name="pageGererLesGenres" component={GererLesGenres} />
       <Stack.Screen name="pageDetailGenre" component={DetailGenre} />
+      <Stack.Screen name="pageEditGenre" component={EditGenre} />
       {/* Pegi */}
       <Stack.Screen name="pageGererLesPegis" component={GererLesPegis} />
       <Stack.Screen name="pageDetailPegi" component={DetailPegi} />
+      <Stack.Screen name="pageEditPegi" component={EditPegi} />
       {/* Marque */}
       <Stack.Screen name="pageGererLesMarques" component={GererLesMarques} />
-      <Stack.Screen name="pageDetailMarques" component={DetailMarque} />
+      <Stack.Screen name="pageDetailMarque" component={DetailMarque} />
+      <Stack.Screen name="pageEditMarque" component={EditMarque} />
+      {/* Plateforme */}
+      {/* Jeu */}
+      <Stack.Screen name="pageGererLesJeux" component={GererLesJeux} />
+      <Stack.Screen name="pageDetailJeu" component={DetailJeu} />
     </Stack.Navigator>
-  );
+  )
 }
 export default function App() {
   return (
     <NavigationContainer>
       <MainStack />
     </NavigationContainer>
-  );
+  )
 }

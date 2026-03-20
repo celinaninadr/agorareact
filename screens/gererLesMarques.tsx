@@ -16,7 +16,10 @@ export default function Page2Screen({ route, navigation }) {
     const fetchMarques = async () => {
       const marquesCol = collection(db, "marques");
       const marqueSnapshot = await getDocs(marquesCol);
-      const marqueList = marqueSnapshot.docs.map((doc) => doc.data());
+      const marqueList = marqueSnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
       setMarques(marqueList);
     };
     fetchMarques();
@@ -24,6 +27,11 @@ export default function Page2Screen({ route, navigation }) {
   return (
     <View style={styles.viewStyle}>
       <Text>Gérer les marques</Text>
+      <Button
+        color="gray"
+        title="Créer une marque"
+        onPress={() => navigation.navigate("pageEditMarque")}
+      />
       <FlatList
         data={marques}
         keyExtractor={(item, index) => index.toString()}
@@ -31,12 +39,16 @@ export default function Page2Screen({ route, navigation }) {
           <TouchableOpacity
             style={styles.card}
             onPress={() =>
-              navigation.navigate("pageDetailMarques", { marque: item })
+              navigation.navigate("pageDetailMarque", { marque: item })
             }
           >
             <Text style={styles.cardTitle}>
               ID {item.idMarque} - {item.libMarque}
             </Text>
+            <Button
+              title="Modifier"
+              onPress={() => navigation.navigate("pageEditMarque", { marque: item })}
+            />
           </TouchableOpacity>
         )}
       />

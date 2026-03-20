@@ -16,7 +16,10 @@ export default function Page2Screen({ route, navigation }) {
     const fetchPegis = async () => {
       const pegisCol = collection(db, "pegis");
       const pegiSnapshot = await getDocs(pegisCol);
-      const pegiList = pegiSnapshot.docs.map((doc) => doc.data());
+      const pegiList = pegiSnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
       setPegis(pegiList);
     };
     fetchPegis();
@@ -24,6 +27,11 @@ export default function Page2Screen({ route, navigation }) {
   return (
     <View style={styles.viewStyle}>
       <Text>Gérer les pegis</Text>
+      <Button
+        color="gray"
+        title="Créer un Pegi"
+        onPress={() => navigation.navigate("pageEditPegi")}
+      />
       <FlatList
         data={pegis}
         keyExtractor={(item, index) => index.toString()}
@@ -37,6 +45,10 @@ export default function Page2Screen({ route, navigation }) {
             <Text style={styles.cardTitle}>
               ID {item.libPegi} - {item.ageLimite} ans
             </Text>
+            <Button
+              title="Modifier"
+              onPress={() => navigation.navigate("pageEditPegi", { pegi: item })}
+            />
           </TouchableOpacity>
         )}
       />
