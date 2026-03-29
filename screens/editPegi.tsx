@@ -100,6 +100,11 @@ export default function EditPegi({ route, navigation }) {
       ) : (
         <Button title="Créer" onPress={handleCreate} />
       )}
+      <Button
+        color="gray"
+        title="Retour à la liste des pegis"
+        onPress={() => navigation.navigate("pageGererLesPegis")}
+      />
     </View>
   )
 }

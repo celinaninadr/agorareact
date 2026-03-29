@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import {
   TouchableOpacity,
   View,
@@ -7,34 +7,50 @@ import {
   StyleSheet,
   FlatList,
 } from "react-native";
-import { collection, getDocs } from "firebase/firestore";
+import { doc, collection, getDocs, getDoc } from "firebase/firestore";
 import { db, auth } from "../firebaseConfig";
 import { signOut } from "firebase/auth";
+import { useFocusEffect } from "@react-navigation/native";
+import { onAuthStateChanged } from "firebase/auth";
+
 export default function Page2Screen({ route, navigation }) {
   const [marques, setMarques] = useState([]);
+  const [role, setRole] = useState(null);
   useEffect(() => {
-    const fetchMarques = async () => {
-      const marquesCol = collection(db, "marques");
-      const marqueSnapshot = await getDocs(marquesCol);
-      const marqueList = marqueSnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
-      setMarques(marqueList);
-    };
-    fetchMarques();
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        navigation.replace("pageConnexion");
+        return;
+      }
+      try {
+        const userDoc = await getDoc(doc(db, "utilisateurs", user.uid));
+        if (userDoc.exists()) {
+          setRole(userDoc.data().role);
+        } else {
+          setRole("inconnu");
+        }
+        const marquesCol = collection(db, "marques");
+        const marqueSnapshot = await getDocs(marquesCol);
+        const marqueList = marqueSnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setMarques(marqueList);
+      } catch (error) {
+        console.log("Erreur :", error);
+      }
+    });
+    return unsubscribe;
   }, []);
   return (
     <View style={styles.viewStyle}>
-      <Text>Gérer les marques</Text>
-      <Button
-        color="gray"
-        title="Créer une marque"
-        onPress={() => navigation.navigate("pageEditMarque")}
-      />
+      <Text>Gérer les marques {role === "admin" && " (admin)"}</Text>
+
+      {role === "admin" && <Button color="gray" title="Créer une marque" onPress={() => navigation.navigate("pageEditMarque")} />}
+
       <FlatList
         data={marques}
-        keyExtractor={(item, index) => index.toString()}
+        keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <TouchableOpacity
             style={styles.card}
@@ -42,13 +58,10 @@ export default function Page2Screen({ route, navigation }) {
               navigation.navigate("pageDetailMarque", { marque: item })
             }
           >
-            <Text style={styles.cardTitle}>
+            <Text style={styles.cardText}>
               ID {item.idMarque} - {item.libMarque}
             </Text>
-            <Button
-              title="Modifier"
-              onPress={() => navigation.navigate("pageEditMarque", { marque: item })}
-            />
+            {role === "admin" && <Button title="Modifier" onPress={() => navigation.navigate("pageEditMarque", { marque: item })} />}
           </TouchableOpacity>
         )}
       />
