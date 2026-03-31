@@ -16,6 +16,8 @@ import DetailJeu from "./screens/detailJeu"
 import EditGenre from "./screens/editGenre"
 import EditMarque from "./screens/editMarque"
 import EditPegi from "./screens/editPegi"
+import EditJeu from "./screens/editJeu"
+import EditPlateforme from "./screens/editPlateforme"
 
 const Stack = createNativeStackNavigator()
 function MainStack() {
@@ -45,9 +47,14 @@ function MainStack() {
       <Stack.Screen name="pageDetailMarque" component={DetailMarque} />
       <Stack.Screen name="pageEditMarque" component={EditMarque} />
       {/* Plateforme */}
+      <Stack.Screen
+        name="pageEditPlateforme"
+        component={EditPlateforme}
+      />
       {/* Jeu */}
       <Stack.Screen name="pageGererLesJeux" component={GererLesJeux} />
       <Stack.Screen name="pageDetailJeu" component={DetailJeu} />
+      <Stack.Screen name="pageEditJeu" component={EditJeu} />
     </Stack.Navigator>
   )
 }

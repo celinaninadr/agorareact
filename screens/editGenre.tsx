@@ -23,6 +23,13 @@ import {
 export default function DetailGenre({ route, navigation }) {
   const genre = route?.params?.genre ?? null
   const [libGenre, setLibGenre] = useState("")
+
+  useEffect(() => {
+    if (genre?.libGenre) {
+      setLibGenre(genre.libGenre)
+    }
+  }, [genre])
+
   const handleCreate = async () => {
     try {
       if (!libGenre.trim()) {
@@ -75,40 +82,25 @@ export default function DetailGenre({ route, navigation }) {
       <Text style={styles.title}>
         {genre ? "Modifier du genre" : "Créer un genre"}
       </Text>
-      {!genre && (
-        <>
-          <TextInput
-            style={styles.input}
-            value={libGenre}
-            onChangeText={setLibGenre}
-            placeholder="Libellé du genre"
-          />
-          <Button
-            color="gray"
-            title="Retour à la liste des genres"
-            onPress={() => navigation.navigate("pageGererLesGenres")}
-          />
-        </>
-      )}
+      <TextInput
+        style={styles.input}
+        value={libGenre}
+        onChangeText={setLibGenre}
+        placeholder="Libellé du genre"
+      />
       {genre ? (
         <>
-          <TextInput
-            style={styles.input}
-            value={libGenre}
-            onChangeText={setLibGenre}
-            placeholder="Libellé du genre"
-          />
           <Button title="Modifier" onPress={handleUpdate} />
           <Button title="Supprimer" color="red" onPress={handleDelete} />
-          <Button
-            color="gray"
-            title="Retour à la liste des genres"
-            onPress={() => navigation.navigate("pageGererLesGenres")}
-          />
         </>
       ) : (
         <Button title="Créer" onPress={handleCreate} />
       )}
+      <Button
+        color="gray"
+        title="Retour à la liste des genres"
+        onPress={() => navigation.navigate("pageGererLesGenres")}
+      />
     </View>
   )
 }

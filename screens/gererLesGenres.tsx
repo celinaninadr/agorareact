@@ -7,47 +7,48 @@ import {
   StyleSheet,
   FlatList,
 } from "react-native"
-import { doc,collection, getDocs,getDoc  } from "firebase/firestore"
+import { doc, collection, getDocs, getDoc } from "firebase/firestore"
 import { db, auth } from "../firebaseConfig"
 import { signOut } from "firebase/auth"
 import { useFocusEffect } from "@react-navigation/native"
 import { onAuthStateChanged } from "firebase/auth";
 
-export default function Page2Screen  ({ route, navigation }) {
+export default function Page2Screen({ route, navigation }) {
   const [genres, setGenres] = useState([])
-    const [role, setRole] = useState(null);
+  const [role, setRole] = useState(null);
   useEffect(() => {
-   const unsubscribe = onAuthStateChanged(auth, async (user) => {
-if (!user) {
-navigation.replace("pageConnexion");
-return;
-}
-try {
-const userDoc = await getDoc(doc(db, "utilisateurs", user.uid));
-if (userDoc.exists()) {
-setRole(userDoc.data().role);
-} else {
-setRole("inconnu");
-}
-const genresCol = collection(db, "genres");
-const genreSnapshot = await getDocs(genresCol);
-const genreList = genreSnapshot.docs.map((doc) => ({
-id: doc.id,
-...doc.data(),
-}));
-setGenres(genreList);
-} catch (error) {
-console.log("Erreur :", error);
-}
-});
-return unsubscribe;
-}, []);
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        navigation.replace("pageConnexion");
+        return;
+      }
+      try {
+
+        const userDoc = await getDoc(doc(db, "utilisateurs", user.uid));
+        if (userDoc.exists()) {
+          setRole(userDoc.data().role);
+        } else {
+          setRole("inconnu");
+        }
+        const genresCol = collection(db, "genres");
+        const genreSnapshot = await getDocs(genresCol);
+        const genreList = genreSnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setGenres(genreList);
+      } catch (error) {
+        console.log("Erreur :", error);
+      }
+    });
+    return unsubscribe;
+  }, []);
 
   return (
     <View style={styles.viewStyle}>
       <Text>Gérer les Genres {role === "admin" && " (admin)"}</Text>
-   
-{role === "admin" && <Button color="gray" title="Créer un genre" onPress={() => navigation.navigate("pageEditGenre")} />}
+
+      {role === "admin" && <Button color="gray" title="Créer un genre" onPress={() => navigation.navigate("pageEditGenre")} />}
 
       <FlatList
         data={genres}
@@ -62,7 +63,7 @@ return unsubscribe;
             <Text style={styles.cardText}>
               ID {item.idGenre} - {item.libGenre}
             </Text>
-           {role === "admin" && <Button title="Modifier" onPress={() => navigation.navigate("pageEditGenre", { genre: item })} />}
+            {role === "admin" && <Button title="Modifier" onPress={() => navigation.navigate("pageEditGenre", { genre: item })} />}
           </TouchableOpacity>
         )}
       />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useState, useCallback } from "react"
 import {
   TouchableOpacity,
   View,
@@ -7,35 +7,59 @@ import {
   StyleSheet,
   FlatList,
 } from "react-native"
-import { collection, getDocs } from "firebase/firestore"
+import { doc, collection, getDocs, getDoc } from "firebase/firestore"
 import { db, auth } from "../firebaseConfig"
 import { signOut } from "firebase/auth"
+import { useFocusEffect } from "@react-navigation/native"
+import { onAuthStateChanged } from "firebase/auth";
+
 export default function Page2Screen({ route, navigation }) {
   const [jeux, setjeux] = useState([])
+  const [role, setRole] = useState(null);
   useEffect(() => {
-    const fetchjeux = async () => {
-      const jeuxCol = collection(db, "jeux")
-      const jeuxnapshot = await getDocs(jeuxCol)
-      const jeuList = jeuxnapshot.docs.map((doc) => doc.data())
-      setjeux(jeuList)
-    }
-    fetchjeux()
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        navigation.replace("pageConnexion");
+        return;
+      }
+      try {
+        const userDoc = await getDoc(doc(db, "utilisateurs", user.uid));
+        if (userDoc.exists()) {
+          setRole(userDoc.data().role);
+        } else {
+          setRole("inconnu");
+        }
+        const jeuxCol = collection(db, "jeux")
+        const jeuxSnapshot = await getDocs(jeuxCol)
+        const jeuList = jeuxSnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }))
+        setjeux(jeuList)
+      } catch (error) {
+        console.log("Erreur :", error);
+      }
+    });
+    return unsubscribe;
   }, [])
   return (
     <View style={styles.viewStyle}>
-      <Text>Gérer les jeux</Text>
+      <Text>Gérer les jeux {role === "admin" && " (admin)"}</Text>
+
+      {role === "admin" && <Button color="gray" title="Créer un jeu" onPress={() => navigation.navigate("pageEditJeu")} />}
+
       <FlatList
         data={jeux}
-        keyExtractor={(item, index) => index.toString()}
+        keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <TouchableOpacity
             style={styles.card}
             onPress={() => navigation.navigate("pageDetailJeu", { jeu: item })}
           >
-            <Text style={styles.cardTitle}>
-              Prix : {item.prix}
-              Référence {item.refJeux}
+            <Text style={styles.cardText}>
+              Référence {item.refJeux} - Prix : {item.prix}
             </Text>
+            {role === "admin" && <Button title="Modifier" onPress={() => navigation.navigate("pageEditJeu", { jeu: item })} />}
           </TouchableOpacity>
         )}
       />

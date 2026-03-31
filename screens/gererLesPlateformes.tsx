@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import {
   TouchableOpacity,
   View,
@@ -7,28 +7,51 @@ import {
   StyleSheet,
   FlatList,
 } from "react-native";
-import { collection, getDocs } from "firebase/firestore";
+import { doc, collection, getDocs, getDoc } from "firebase/firestore";
 import { db, auth } from "../firebaseConfig";
 import { signOut } from "firebase/auth";
+import { useFocusEffect } from "@react-navigation/native";
+import { onAuthStateChanged } from "firebase/auth";
 
 export default function GererLesPlateformes({ route, navigation }) {
   const [plateformes, setPlateformes] = useState([]);
+  const [role, setRole] = useState(null);
 
   useEffect(() => {
-    const fetchPlateformes = async () => {
-      const plateformeCol = collection(db, "plateformes");
-      const plateformeSnapshot = await getDocs(plateformeCol);
-      const plateformeList = plateformeSnapshot.docs.map((doc) => doc.data());
-      setPlateformes(plateformeList);
-    };
-    fetchPlateformes();
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        navigation.replace("pageConnexion");
+        return;
+      }
+      try {
+        const userDoc = await getDoc(doc(db, "utilisateurs", user.uid));
+        if (userDoc.exists()) {
+          setRole(userDoc.data().role);
+        } else {
+          setRole("inconnu");
+        }
+        const plateformeCol = collection(db, "plateformes");
+        const plateformeSnapshot = await getDocs(plateformeCol);
+        const plateformeList = plateformeSnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setPlateformes(plateformeList);
+      } catch (error) {
+        console.log("Erreur :", error);
+      }
+    });
+    return unsubscribe;
   }, []);
   return (
     <View style={styles.viewStyle}>
-      <Text>Gérer les Plateformes</Text>
+      <Text>Gérer les Plateformes {role === "admin" && " (admin)"}</Text>
+
+      {role === "admin" && <Button color="gray" title="Créer une plateforme" onPress={() => navigation.navigate("pageEditPlateforme")} />}
+
       <FlatList
         data={plateformes}
-        keyExtractor={(item, index) => index.toString()}
+        keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <TouchableOpacity
             style={styles.card}
@@ -39,6 +62,7 @@ export default function GererLesPlateformes({ route, navigation }) {
             <Text style={styles.cardText}>
               ID {item.idPlateforme} - {item.libPlateforme}
             </Text>
+            {role === "admin" && <Button title="Modifier" onPress={() => navigation.navigate("pageEditPlateforme", { plateforme: item })} />}
           </TouchableOpacity>
         )}
       />

@@ -89,6 +89,11 @@ export default function EditMarque({ route, navigation }) {
       ) : (
         <Button title="Créer" onPress={handleCreate} />
       )}
+      <Button
+        color="gray"
+        title="Retour à la liste des marques"
+        onPress={() => navigation.navigate("pageGererLesMarques")}
+      />
     </View>
   )
 }
