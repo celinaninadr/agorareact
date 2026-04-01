@@ -1,4 +1,4 @@
-# Agora web
+# Agora mobile
 ```bash 
 git clone https://github.com/celinaninadr/agorareact 
 cd agorareact
