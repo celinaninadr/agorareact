@@ -18,6 +18,10 @@ import EditMarque from "./screens/editMarque"
 import EditPegi from "./screens/editPegi"
 import EditJeu from "./screens/editJeu"
 import EditPlateforme from "./screens/editPlateforme"
+import Camera from "./screens/camera"
+import Localisation from "./screens/localisation"
+import imagePicker from "./screens/imagePicker"
+
 
 const Stack = createNativeStackNavigator()
 function MainStack() {
@@ -55,6 +59,9 @@ function MainStack() {
       <Stack.Screen name="pageGererLesJeux" component={GererLesJeux} />
       <Stack.Screen name="pageDetailJeu" component={DetailJeu} />
       <Stack.Screen name="pageEditJeu" component={EditJeu} />
+      <Stack.Screen name="pageCamera" component={Camera} />
+      <Stack.Screen name="pageLocalisation" component={Localisation} />
+      <Stack.Screen name="pageImagePicker" component={imagePicker} />
     </Stack.Navigator>
   )
 }

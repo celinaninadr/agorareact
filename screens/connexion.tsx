@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, Button, StyleSheet, TextInput, Alert } from "react-native";
+import { View, Text, Button, StyleSheet, TextInput, Alert, Vibration } from "react-native";
 import { auth } from "../firebaseConfig";
 import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 
@@ -33,6 +33,7 @@ export default function Connexion({ navigation }) {
         navigation.navigate("pageMenu", { email });
       })
       .catch((error) => {
+        Vibration.vibrate();
         Alert.alert("Erreur de connexion", error.message);
       });
   };

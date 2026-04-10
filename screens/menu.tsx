@@ -7,8 +7,8 @@ import { doc, getDoc } from "firebase/firestore";
 import { db } from "../firebaseConfig";
 
 
-export default function Menu({ navigation, route }) {
-  const [role, setRole] = useState(null);
+export default function Menu({ navigation, route }: any) {
+  const [role, setRole] = useState<string | null>(null);
   // const { email } = route.params;
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
@@ -46,6 +46,10 @@ export default function Menu({ navigation, route }) {
       </Text>
       <Button color="gray" title="Gérer les jeux" onPress={() => navigation.navigate("pageGererLesJeux")} />
       <Button color="gray" title="Gérer les genres" onPress={() => navigation.navigate("pageGererLesGenres")} />
+      <Button color="gray" title="Scanner un jeu" onPress={() => navigation.navigate("pageCamera")} />
+      <Button color="gray" title="Choisir une image" onPress={() => navigation.navigate("pageImagePicker")} />
+
+      <Button color="gray" title="Voir la localisation" onPress={() => navigation.navigate("pageLocalisation")} />
       {role === "admin" && (
         <>
           <Button color="gray" title="Gérer les PEGIs" onPress={() => navigation.navigate("pageGererLesPegis")} />
